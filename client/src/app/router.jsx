@@ -3,6 +3,7 @@ import { PublicLayout } from './layouts/PublicLayout.jsx';
 import { SellerLayout } from './layouts/SellerLayout.jsx';
 import { AdminLayout } from './layouts/AdminLayout.jsx';
 import { RequireRole } from './RequireRole.jsx';
+import { ComingSoonGate } from './ComingSoonGate.jsx';
 import { MallHome } from '../pages/mall/MallHome.jsx';
 import { ShopPage } from '../pages/mall/ShopPage.jsx';
 import { Login } from '../pages/auth/Login.jsx';
@@ -42,6 +43,12 @@ const liveControl = async () => ({ Component: (await import('../pages/seller/Liv
 const watchRoom = async () => ({ Component: (await import('../pages/admin/WatchRoom.jsx')).AdminWatchRoom });
 
 export const router = createBrowserRouter([
+  // Every page sits behind the pre-launch gate (off unless VITE_COMING_SOON=true).
+  { element: <ComingSoonGate />, children: routes() },
+]);
+
+function routes() {
+  return [
   // Receipts stand alone (no header/footer) so they print cleanly. Buyer, seller or admin.
   { element: <RequireRole />, children: [{ path: '/receipt/:orderId', element: <ReceiptPage /> }] },
   {
@@ -110,4 +117,5 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+  ];
+}
