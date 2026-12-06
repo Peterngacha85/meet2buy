@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useSearchParams } from 'react-router';
 import { ArrowDown, Search, Store } from 'lucide-react';
 import { FullLogo } from '../../components/Logo.jsx';
@@ -14,6 +15,8 @@ import { api } from '../../services/api.js';
 // The mall entrance (owner's brief): Meet2buy is the mall, the businesses are the shops.
 // Keep it uncluttered — the Meet2buy sign, what this place is, and the shops inside. No products here
 // (client brief, Nov 2026): shoppers choose a shop first and see its products inside the shop.
+
+const INSIDE_KEY = 'm2b:inside';
 
 function Stat({ value, label }) {
   return (
@@ -33,13 +36,18 @@ function Entrance({ totals, wingCount, onWalkIn }) {
       />
       <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-12 text-center sm:pb-16 sm:pt-16">
         <p className="text-xs font-semibold uppercase tracking-[0.32em] text-orange">Welcome to</p>
-        <h1 className="sr-only">Meet2buy, the virtual shopping mall</h1>
         {/* The sign over the entrance */}
         <div className="mx-auto mt-5 w-fit rounded-[22px] border border-white/15 bg-white/[0.04] px-6 py-5 shadow-[0_0_80px_-20px_rgb(247_112_10/0.6)] sm:px-10 sm:py-7">
           <FullLogo inverse className="w-[min(78vw,540px)]" />
         </div>
-        <p className="mx-auto mt-7 max-w-xl text-lg text-white/85 sm:text-xl">
-          The virtual shopping mall. Walk in, choose a shop, and meet the person selling it.
+        <h1 className="mx-auto mt-8 max-w-3xl font-display text-[28px] font-extrabold leading-tight sm:text-[40px]">
+          The first East African virtual shopping mall
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85 sm:text-xl">
+          Leading brands. Latest products. Easier shopping. Better after-sale support.
+        </p>
+        <p className="mx-auto mt-5 max-w-2xl text-xs font-semibold uppercase tracking-[0.2em] text-orange sm:text-sm">
+          Meet2buy — Bringing trusted brands closer to you
         </p>
 
         <div className="mx-auto mt-8 flex w-fit divide-x divide-white/15">
@@ -97,8 +105,16 @@ export function MallHome() {
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState('');
   const [walking, setWalking] = useState(false);
+  // The shops stay behind the doors until the shopper walks in. Once inside (this tab session),
+  // or when coming back to a wing from a shop, they are shown straight away.
+  const [inside, setInside] = useState(() => params.has('wing') || sessionStorage.getItem(INSIDE_KEY) === '1');
 
+  const goInside = () => {
+    sessionStorage.setItem(INSIDE_KEY, '1');
+    flushSync(() => setInside(true)); // render the directory now so we can scroll to it
+  };
   const goToDirectory = (behavior) => {
+    goInside();
     document.getElementById('directory')?.scrollIntoView({ behavior });
     document.getElementById('directory-title')?.focus({ preventScroll: true });
   };
@@ -142,7 +158,7 @@ export function MallHome() {
       <Entrance totals={totals} wingCount={wings.length} onWalkIn={walkIn} />
       {walking && <EntranceDoors onInside={() => goToDirectory('instant')} onDone={() => setWalking(false)} />}
 
-      {live.length > 0 && (
+      {inside && live.length > 0 && (
         <section className="bg-bg-soft">
           <div className="mx-auto max-w-6xl px-4 py-10">
             <div className="mb-4 flex items-center gap-3">
@@ -160,6 +176,7 @@ export function MallHome() {
         </section>
       )}
 
+      {inside && (
       <section id="directory" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-10 sm:py-14">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -214,6 +231,7 @@ export function MallHome() {
           </div>
         )}
       </section>
+      )}
 
       <section className="border-t border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between">
