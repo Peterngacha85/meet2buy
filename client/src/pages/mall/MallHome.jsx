@@ -40,7 +40,7 @@ function Entrance({ totals, wingCount, onWalkIn }) {
         <div className="mx-auto mt-5 w-fit rounded-[22px] border border-white/15 bg-white/[0.04] px-6 py-5 shadow-[0_0_80px_-20px_rgb(247_112_10/0.6)] sm:px-10 sm:py-7">
           <FullLogo inverse className="w-[min(78vw,540px)]" />
         </div>
-        <h1 className="mx-auto mt-8 max-w-3xl font-display text-[28px] font-extrabold leading-tight sm:text-[40px]">
+        <h1 className="mx-auto mt-8 max-w-3xl font-display text-[28px] font-extrabold leading-tight text-white sm:text-[40px]">
           The first East African virtual shopping mall
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85 sm:text-xl">
