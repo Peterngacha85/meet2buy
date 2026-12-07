@@ -51,7 +51,7 @@ function Entrance({ totals, wingCount, onWalkIn }) {
         </p>
 
         <div className="mx-auto mt-8 flex w-fit divide-x divide-white/15">
-          <Stat value={totals.shops} label={totals.shops === 1 ? 'Shop' : 'Shops'} />
+          <Stat value={totals.shops} label={totals.shops === 1 ? 'Brand' : 'Brands'} />
           <Stat value={wingCount} label={wingCount === 1 ? 'Wing' : 'Wings'} />
           <Stat value={totals.live} label="Live now" />
         </div>
@@ -79,7 +79,7 @@ function WingSection({ wing, stores }) {
           {wing.name} <span className="font-sans text-base font-medium text-muted">wing</span>
         </h3>
         <p className="shrink-0 text-sm text-muted">
-          {stores.length} {stores.length === 1 ? 'shop' : 'shops'}
+          {stores.length} {stores.length === 1 ? 'brand' : 'brands'}
         </p>
       </div>
       {stores.length ? (
@@ -213,7 +213,7 @@ export function MallHome() {
             <p className="font-semibold text-ink">The first shops are moving in</p>
             <p className="max-w-sm text-sm text-muted">Brands are setting up their shops in Meet2buy. Come back soon.</p>
             <Button to="/open-store" variant="accent" className="mt-2">
-              Own a business? Open your shop
+              Open your exclusive store here
             </Button>
           </Card>
         ) : (
@@ -236,11 +236,11 @@ export function MallHome() {
       <section className="border-t border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-xl font-bold">Own a business?</h2>
-            <p className="text-muted">Open your shop in Meet2buy for free. You only pay a small commission when you sell.</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-orange-ink">For brands only</p>
+            <h2 className="mt-1 text-xl font-bold">Want to join us?</h2>
           </div>
           <Button to="/open-store" variant="accent">
-            Open your shop free
+            Open your exclusive store here
           </Button>
         </div>
       </section>
